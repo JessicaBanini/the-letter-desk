@@ -2,13 +2,18 @@
  "id": "new-year-181267",
  "to": "Sed",
  "occasion": "newyear",
- "wax": "#2a77a7",
+ "wax": "#232323",
  "date": "31 December 2026",
  "greeting": "Hellooooo",
  "envelope": "For YOU",
  "sign": "Emefa",
  "underline": "Words genuinely fail me",
  "blocks": [
+  {
+   "type": "p",
+   "text": "Words genuinely fail me when I try to explain the excitement, the joy, the amazement and the gratitude I feel whenever I think about everything you've done. You gave me a solid foundation to build on, but more importantly, you gave me room to believe that I could build so much more, and I don't take any of that for granted.",
+   "dim": false
+  },
   {
    "type": "p",
    "text": "I got my Mac through you, and look at how much I've been able to do with it. I've built things I probably would have overthought or been anxious about before. And somehow, you've helped me get to a place where I'm not constantly thinking about what could go wrong, but dreaming about what could go right.",
@@ -53,11 +58,6 @@
   },
   {
    "type": "p",
-   "text": "Words genuinely fail me when I try to explain the excitement, the joy, the amazement and the gratitude I feel whenever I think about everything you've done. You gave me a solid foundation to build on, but more importantly, you gave me room to believe that I could build so much more, and I don't take any of that for granted.",
-   "dim": false
-  },
-  {
-   "type": "p",
    "text": "I truly appreciate everything you've done for me this year. Every opportunity, every bit of support, every sacrifice, and every way you've shown up for me. I'll forever cherish the fact that our paths crossed.",
    "dim": false
   },
@@ -93,9 +93,11 @@
   }
  ],
  "created": 1798678358,
- "updated": 1798731646,
+ "updated": 1798733308,
  "short": "sed",
  "old_shorts": [
   "sed-nf26"
- ]
+ ],
+ "bg": "#77bb41",
+ "env": "#ffffff"
 }

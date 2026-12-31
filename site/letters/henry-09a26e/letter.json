@@ -7,15 +7,24 @@
  "greeting": "Dear Henry,",
  "envelope": "For Henry",
  "sign": "",
- "underline": "",
+ "underline": "this is a text",
  "blocks": [
   {
    "type": "p",
    "text": ""
+  },
+  {
+   "type": "stamp",
+   "text": "geng",
+   "emoji": ""
+  },
+  {
+   "type": "note",
+   "text": "you said?"
   }
  ],
  "created": 1798732673,
- "updated": 1798732680,
+ "updated": 1798732718,
  "short": "henry",
  "old_shorts": []
 }

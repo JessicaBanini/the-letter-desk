@@ -22,7 +22,7 @@
   .paper{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .25 0 0 0 0 .16 0 0 0 .13 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .18 0 0 0 .14 -.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E"),repeating-linear-gradient(90deg,transparent 0 44px,rgba(110,85,45,.022) 46px 50px,transparent 52px 96px),repeating-linear-gradient(0deg,rgba(110,85,45,.03) 0 1px,transparent 1px 4px),radial-gradient(130% 50% at 30% 0%,rgba(255,255,255,.35),transparent 65%);box-shadow:inset 0 0 0 1px rgba(90,70,40,.06),inset 0 0 70px rgba(120,90,45,.12)}
   .waxsvg{display:block;width:100%;height:100%;overflow:visible}
   /* ---- envelope ---- */
-  #env{height:175vh;position:relative}
+  #env{height:220vh;position:relative}
   #env .scene{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1600px}
   .eback,.epocket,.hletter{position:absolute;left:0;top:0;transform-origin:0 0}
   .eback{background:var(--env-back);border-radius:6px;box-shadow:0 40px 60px -20px rgba(0,0,0,.6)}
@@ -112,19 +112,19 @@ $$('.sheet .ink, .sheet .ink2').forEach(p=>{const walk=n=>[...n.childNodes].forE
 function ink(){const vh=innerHeight;for(const w of words){const t=w.getBoundingClientRect().top;w.style.setProperty('--a',(reduced?1:.3+.7*clamp((vh*.82-t)/(vh*.3))).toFixed(3));}}
 // the envelope opens; the letter rises out and becomes the page
 const eb=$('.eback'),ep=$('.epocket'),fw=$('.flapw'),hl=$('.hletter'),env=$('#env'),hint=$('.hint'),sheet=$('#sheet');
-function hero(){const vw=innerWidth,vh=innerHeight,W=Math.min(700,.92*vw);let p=stickyP(env);if(reduced)p=p<.15?0:1;
+function hero(){const vw=innerWidth,vh=innerHeight,W=Math.min(700,.92*vw);let p=stickyP(env);if(reduced)p=p<.08?0:1;
   const envW=Math.min(W*.96,vw*.9),envH=envW/1.6,ex=(vw-envW)/2,eyBase=vh*.54-envH/2;
-  const drop=kf(p,[[.6,0],[.88,vh*1.1]],EASE.accelerate),ey=eyBase+drop;
+  const drop=kf(p,[[.32,0],[.47,vh*1.1]],EASE.accelerate),ey=eyBase+drop;
   for(const el of [eb,ep]){el.style.width=envW+'px';el.style.height=envH+'px';el.style.transform=`translate(${ex}px,${ey}px)`;}
   ep.style.zIndex=3;
-  const flapA=kf(p,[[.02,0],[.3,178]],EASE.hero);fw.style.width=envW+'px';fw.style.height=envH*.56+'px';
+  const flapA=kf(p,[[.01,0],[.16,178]],EASE.hero);fw.style.width=envW+'px';fw.style.height=envH*.56+'px';
   fw.style.transform=`translate(${ex}px,${ey}px) rotateX(${flapA}deg)`;fw.style.zIndex=flapA<90?4:0;
-  const yF=Math.min(vh*.24,170),LH=vh-yF,k0=envW*.9/W,rise=kf(p,[[.3,0],[.6,1]],EASE.settle),settle=kf(p,[[.6,0],[.94,1]],EASE.inOut);
+  const yF=Math.min(vh*.24,170),LH=vh-yF,k0=envW*.9/W,rise=kf(p,[[.16,0],[.32,1]],EASE.settle),settle=kf(p,[[.32,0],[.5,1]],EASE.inOut);
   const yIn=eyBase+envH*.1,yOut=eyBase-Math.min(LH*k0*.62,eyBase-vh*.06),yFinal=yF;
   const y=lerp(lerp(yIn,yOut,rise),yFinal,settle),k=lerp(k0,1,settle),x=(vw-W*k)/2;
   hl.style.width=W+'px';hl.style.height=LH+'px';hl.style.zIndex=2;hl.style.transform=`translate(${x}px,${y}px) scale(${k})`;
   const cut=Math.max(0,y+LH*k-(ey+envH))/k;hl.style.clipPath=settle>=1?'none':`inset(0 0 ${cut}px 0)`;
-  hint.style.opacity=p<.04?1:0;
+  hint.style.opacity=p<.02?1:0;
   // the sheet slides up under the greeting while the letter is still pinned, so the words meet it with no empty band
   const head=hl.querySelector('.dear'),fp=sheet.querySelector('p');const hb=head.offsetTop+head.offsetHeight+(fp?parseFloat(getComputedStyle(fp).fontSize):20)*1.15;
   sheet.style.marginTop=-(vh-yF-hb)+'px';}

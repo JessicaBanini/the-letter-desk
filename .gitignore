@@ -1,0 +1,9 @@
+# kept on this Mac only
+concepts/
+site-preview/
+desk/trash/
+__pycache__/
+.vercel/
+.env*
+*.tmp
+.DS_Store

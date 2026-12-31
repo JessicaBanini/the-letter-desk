@@ -1,0 +1,32 @@
+{
+ "id": "patrick-983c52",
+ "to": "Patrick",
+ "occasion": "birthday",
+ "wax": "#74305a",
+ "date": "31 December 2026",
+ "greeting": "Dear Patrick,",
+ "envelope": "For Patrick",
+ "sign": "",
+ "underline": "",
+ "blocks": [
+  {
+   "type": "p",
+   "text": ""
+  },
+  {
+   "type": "stamp",
+   "text": "happy birthday",
+   "emoji": ""
+  },
+  {
+   "type": "note",
+   "text": "hola"
+  }
+ ],
+ "created": 1798696119,
+ "updated": 1798731145,
+ "short": "patrick",
+ "old_shorts": [
+  "patrick-dnc2"
+ ]
+}

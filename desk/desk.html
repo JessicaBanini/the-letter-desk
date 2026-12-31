@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writing desk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23a8362a'/%3E%3C/svg%3E">
+<style>
+  @font-face{font-family:Fraunces;src:url(/fonts/fraunces.woff2) format('woff2');font-weight:300 700}
+  @font-face{font-family:Caveat;src:url(/fonts/caveat.woff2) format('woff2');font-weight:500 700}
+  :root{--paper:#f4ecdc;--ink:#1f2a44;--soft:#7d705c;--line:rgba(31,42,68,.14);--wax:#a8362a}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.5 Fraunces,Georgia,serif;color:var(--ink);background:#2b1d14 radial-gradient(120% 70% at 50% 0%,#5e4130,#2b1d14 70%) fixed;min-height:100vh}
+  :focus-visible{outline:2px solid #e0a13a;outline-offset:2px}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:#fffaf0;cursor:pointer}
+  button:hover{border-color:rgba(31,42,68,.35)}
+  button.primary{background:var(--ink);color:#f4ecdc;border-color:var(--ink)}
+  button.ghost{background:transparent}
+  button.danger{color:#9b2c2c}
+  input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fffdf7}
+  textarea{resize:vertical;line-height:1.6}
+  label{display:block;font-size:13px;letter-spacing:.04em;color:var(--soft);margin:0 0 4px}
+  .app{display:grid;grid-template-columns:270px minmax(0,1fr) 420px;gap:22px;max-width:1500px;margin:0 auto;padding:22px}
+  @media (max-width:1240px){.app{grid-template-columns:250px minmax(0,1fr)}.pv{display:none}}
+  @media (max-width:820px){.app{grid-template-columns:minmax(0,1fr);padding:12px}}
+  .app>*{min-width:0}
+  .panel{background:var(--paper);border-radius:14px;box-shadow:0 30px 50px -30px rgba(0,0,0,.7);padding:20px}
+  h1{font:700 34px/1 Caveat;margin:0 0 14px;color:#f1e4cc}
+  h2{font:600 15px/1.2 Fraunces;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:22px 0 10px}
+  .list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .item{display:block;width:100%;text-align:left;padding:10px 12px;min-height:56px;border-radius:10px;border:1.5px solid transparent;background:#fffaf0}
+  .item.on{border-color:var(--ink)}
+  .item b{display:block;font-weight:600}
+  .item small{display:block;color:var(--soft);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px}
+  .blocks{display:flex;flex-direction:column;gap:12px}
+  .blk{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fbf5e8}
+  .blk.note{background:#f7efcf}
+  .blk.stamp{border-color:color-mix(in srgb,var(--wax),transparent 50%)}
+  .bh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .bh .t{flex:1;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+  .bh button{min-height:36px;min-width:44px;padding:0 10px;border-radius:8px}
+  .blk textarea{min-height:110px;font-size:18px}
+  .blk.note textarea{font-family:'Courier New',monospace}
+  .chk{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--soft);min-height:44px}
+  .chk input{width:22px;min-height:22px;height:22px}
+  .adds{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+  .th{background:#fff;padding:6px;border-radius:6px;box-shadow:0 6px 12px -8px rgba(0,0,0,.5)}
+  .th img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px;background:#ddd}
+  .th input{min-height:36px;margin-top:6px;padding:6px 8px;font:600 17px Caveat}
+  .th .x{min-height:32px;width:100%;margin-top:6px;font-size:13px}
+  .tag{font-size:12px;color:var(--soft)}
+  .bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-20px -20px 16px;padding:14px 20px;background:color-mix(in srgb,var(--paper),transparent 6%);backdrop-filter:blur(6px);border-radius:14px 14px 0 0;border-bottom:1px solid var(--line)}
+  .status{flex:1;font-size:14px;color:var(--soft);display:flex;flex-direction:column;gap:2px;min-width:12em}
+  .pub{font-size:13px}.pub::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#8a8378;vertical-align:1px}
+  .pub.done::before{background:#3d7a4a}.pub.error::before{background:#a8362a}.pub.publishing::before,.pub.waiting::before{background:#c08a2a}
+  .warn{color:#9b2c2c;font-size:14px;margin-top:6px}
+  .pv{position:sticky;top:22px;align-self:start}
+  .phone{width:390px;height:800px;transform:scale(.98);transform-origin:top left;border-radius:34px;overflow:hidden;border:10px solid #15100c;box-shadow:0 30px 60px -30px #000;background:#24180f}
+  .phone iframe{width:100%;height:100%;border:0}
+  .pvh{color:#e9dcc6;font-size:14px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+  .pvh button{min-height:36px;background:transparent;color:#e9dcc6;border-color:rgba(233,220,198,.35)}
+  .empty{color:var(--soft);text-align:center;padding:60px 10px}
+  .lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:8px}
+  .lib button{padding:4px;height:auto;background:#fff}
+  .lib img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+  dialog{border:0;border-radius:14px;background:var(--paper);padding:22px;max-width:420px;width:92vw;box-shadow:0 30px 60px -20px #000}
+  dialog::backdrop{background:rgba(20,12,8,.6)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style></head><body>
+<div class="app">
+  <aside>
+    <h1>Writing desk</h1>
+    <div class="panel">
+      <button class="primary" id="newBtn" style="width:100%">New letter</button>
+      <div class="list" id="list" aria-label="Your letters"></div>
+    </div>
+  </aside>
+
+  <main class="panel" id="ed">
+    <div class="empty" id="empty">Pick a letter on the left, or start a new one.</div>
+    <div id="form" hidden>
+      <div class="bar">
+        <span class="status"><span id="status" aria-live="polite">Saved</span><span id="pub" class="pub" hidden></span></span>
+        <button class="ghost" id="openBtn">Open letter</button>
+        <button class="ghost" id="copyBtn">Copy link</button>
+        <button class="ghost danger" id="delBtn">Delete</button>
+      </div>
+      <div class="row">
+        <div><label for="f-to">To</label><input id="f-to" data-k="to" autocomplete="off"></div>
+        <div><label for="f-occ">Occasion</label><select id="f-occ" data-k="occasion">
+          <option value="birthday">Birthday</option><option value="newyear">New Year</option><option value="thanks">Thank you</option>
+          <option value="love">Love</option><option value="congrats">Congratulations</option><option value="other">Something else</option></select></div>
+        <div><label for="f-wax">Wax colour</label><input id="f-wax" data-k="wax" type="color" style="padding:4px"></div>
+        <div><label for="f-date">Date line</label><input id="f-date" data-k="date"></div>
+      </div>
+      <div class="row">
+        <div><label for="f-env">On the envelope</label><input id="f-env" data-k="envelope"></div>
+        <div><label for="f-dear">Greeting</label><input id="f-dear" data-k="greeting"></div>
+        <div><label for="f-sign">Sign-off</label><input id="f-sign" data-k="sign" placeholder="your name"></div>
+      </div>
+
+      <h2>Paste a whole letter</h2>
+      <textarea id="paste" rows="4" placeholder="Paste your letter here. Each paragraph becomes its own block; an all-caps line (like a big wish) becomes a stamp."></textarea>
+      <div class="adds"><button id="pasteBtn">Split into paragraphs</button></div>
+
+      <h2>The letter</h2>
+      <div class="blocks" id="blocks"></div>
+      <div class="adds">
+        <button data-add="p">+ Paragraph</button><button data-add="note">+ Typed note</button>
+        <button data-add="photos">+ Photos or clips</button><button data-add="stamp">+ Stamp</button>
+      </div>
+
+      <h2>Underline</h2>
+      <label for="f-ul">A phrase to underline by hand (copy it exactly from a paragraph)</label>
+      <input id="f-ul" data-k="underline">
+      <div class="warn" id="ulWarn" hidden>That phrase isn't in any paragraph yet, so nothing is underlined.</div>
+    </div>
+  </main>
+
+  <section class="pv" aria-label="Phone preview">
+    <div class="pvh"><span>Phone preview</span><button id="reloadPv">Reload</button></div>
+    <div class="phone"><iframe id="pv" title="Letter preview"></iframe></div>
+  </section>
+</div>
+
+<dialog id="newDlg">
+  <form method="dialog" id="newForm">
+    <h2 style="margin-top:0">New letter</h2>
+    <label for="n-to">Who is it for?</label><input id="n-to" required autocomplete="off">
+    <div style="height:12px"></div>
+    <label for="n-occ">Occasion</label>
+    <select id="n-occ"><option value="birthday">Birthday</option><option value="newyear">New Year</option><option value="thanks">Thank you</option><option value="love">Love</option><option value="congrats">Congratulations</option><option value="other">Something else</option></select>
+    <div class="adds" style="justify-content:flex-end"><button value="cancel" formnovalidate class="ghost">Cancel</button><button value="ok" class="primary">Start writing</button></div>
+  </form>
+</dialog>
+
+<input type="file" id="file" accept="image/*,video/mp4,video/quicktime,video/webm" multiple class="sr" tabindex="-1">
+
+<script>
+const $=q=>document.querySelector(q);
+const OCC_LABEL={birthday:'Birthday',newyear:'New Year',thanks:'Thank you',love:'Love',congrats:'Congratulations',other:'Something else'};
+let OCC={},L=null,timer=null,dirty=false,library=[],uploadTo=null;
+const api=(p,o={})=>fetch(p,o).then(async r=>{const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j});
+const status=t=>$('#status').textContent=t;
+let PUBI={enabled:false};
+const link=()=>(PUBI.enabled&&PUBI.url?PUBI.url:location.origin)+(L.short?'/'+L.short:'/letters/'+L.id+'/');
+const hm=t=>new Date(t*1000).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+async function pollPub(){try{PUBI=await api('/api/publish');}catch(e){return;}const el=$('#pub');el.hidden=!PUBI.enabled;if(!PUBI.enabled)return;
+  el.className='pub '+PUBI.state;
+  el.textContent={waiting:'Going online once you pause…',publishing:'Putting your changes online…',
+    error:'Not online yet: '+PUBI.error+' (it will try again on your next save)'}[PUBI.state]||('Online'+(PUBI.last?', up to date as of '+hm(PUBI.last):''));}
+setInterval(pollPub,3000);
+
+async function refreshList(){
+  const ls=await api('/api/letters');const el=$('#list');el.innerHTML='';
+  if(!ls.length)el.innerHTML='<p class="tag">No letters yet.</p>';
+  for(const x of ls){const b=document.createElement('button');b.className='item'+(L&&L.id===x.id?' on':'');
+    b.innerHTML=`<b><span class="dot"></span></b><small></small>`;b.querySelector('.dot').style.background=x.wax||'#a8362a';
+    b.querySelector('b').append(x.to||'(no name yet)');b.querySelector('small').textContent=(OCC_LABEL[x.occasion]||'')+' · '+(x.first||'empty');
+    b.onclick=()=>openLetter(x.id);el.append(b);}
+}
+async function openLetter(id){await flush();L=await api('/api/letters/'+id);$('#empty').hidden=true;$('#form').hidden=false;fill();renderBlocks();refreshList();reloadPv();history.replaceState(null,'','#'+id);}
+function fill(){document.querySelectorAll('#form [data-k]').forEach(i=>i.value=L[i.dataset.k]||'');document.documentElement.style.setProperty('--wax',L.wax);checkUl();}
+document.querySelectorAll('#form [data-k]').forEach(i=>i.addEventListener('input',()=>{const k=i.dataset.k,old=L[k];L[k]=i.value;
+  if(k==='occasion'){L.wax=OCC[i.value]||L.wax;$('#f-wax').value=L.wax;}
+  if(k==='to'){ // keep envelope and greeting following the name, unless you changed them yourself
+    if(!L.envelope||L.envelope==='For '+(old||''))L.envelope='For '+i.value,$('#f-env').value=L.envelope;
+    if(!L.greeting||L.greeting==='Dear '+(old||'')+',')L.greeting='Dear '+i.value+',',$('#f-dear').value=L.greeting;}
+  if(k==='wax'||k==='occasion')document.documentElement.style.setProperty('--wax',L.wax);
+  if(k==='underline')checkUl();change();}));
+
+function checkUl(){const p=(L.underline||'').trim();$('#ulWarn').hidden=!p||L.blocks.some(b=>b.type==='p'&&(b.text||'').includes(p));}
+function change(){dirty=true;status('Saving…');clearTimeout(timer);timer=setTimeout(flush,700);}
+async function flush(){clearTimeout(timer);if(!dirty||!L)return;dirty=false;try{const r=await api('/api/letters/'+L.id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(L)});if(r.short)L.short=r.short;
+  status('Saved '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}));reloadPv();refreshList();}catch(e){status('Not saved: '+e.message);dirty=true;}}
+function reloadPv(){if(L)$('#pv').src='/letters/'+L.id+'/?t='+Date.now();}
+
+const TYPE={p:'Paragraph',note:'Typed note',photos:'Photos or clips',stamp:'Stamp'};
+function renderBlocks(){const wrap=$('#blocks');wrap.innerHTML='';
+  L.blocks.forEach((b,i)=>{const d=document.createElement('div');d.className='blk '+b.type;
+    d.innerHTML=`<div class="bh"><span class="t">${TYPE[b.type]}</span><button aria-label="Move up">↑</button><button aria-label="Move down">↓</button><button aria-label="Remove" class="danger">✕</button></div>`;
+    const [up,dn,rm]=d.querySelectorAll('.bh button');
+    up.onclick=()=>{if(i>0){[L.blocks[i-1],L.blocks[i]]=[L.blocks[i],L.blocks[i-1]];renderBlocks();change();}};
+    dn.onclick=()=>{if(i<L.blocks.length-1){[L.blocks[i+1],L.blocks[i]]=[L.blocks[i],L.blocks[i+1]];renderBlocks();change();}};
+    rm.onclick=()=>{const has=(b.text||'').trim()||(b.items||[]).length;if(has&&!confirm('Remove this '+TYPE[b.type].toLowerCase()+'?'))return;L.blocks.splice(i,1);renderBlocks();change();};
+    if(b.type==='p'||b.type==='note'){const t=document.createElement('textarea');t.value=b.text||'';t.setAttribute('aria-label',TYPE[b.type]+' '+(i+1));
+      t.placeholder=b.type==='p'?'Write in your own words…':'A line to set apart on a little typed note…';
+      t.oninput=()=>{b.text=t.value;checkUl();change();};d.append(t);
+      if(b.type==='p'){const c=document.createElement('label');c.className='chk';c.innerHTML='<input type="checkbox"> Dim the room a little while this paragraph is read';
+        const cb=c.querySelector('input');cb.checked=!!b.dim;cb.onchange=()=>{b.dim=cb.checked;change();};d.append(c);}}
+    if(b.type==='stamp'){const r=document.createElement('div');r.className='row';
+      r.innerHTML='<div><label>Stamp words</label><input placeholder="e.g. HAPPY BIRTHDAY!"></div><div><label>Emoji after it</label><input placeholder="optional"></div>';
+      const [a,e]=r.querySelectorAll('input');a.value=b.text||'';e.value=b.emoji||'';a.oninput=()=>{b.text=a.value;change();};e.oninput=()=>{b.emoji=e.value;change();};d.append(r);}
+    if(b.type==='photos'){b.items=b.items||[];const g=document.createElement('div');g.className='thumbs';
+      b.items.forEach((it,k)=>{const th=document.createElement('div');th.className='th';
+        const src=it.src.startsWith('library:')?'/films/'+it.src.slice(8):'/letters/'+L.id+'/media/'+it.src;
+        th.innerHTML=`<img alt=""><input placeholder="caption" aria-label="Caption"><span class="tag">${it.video?'clip':'photo'}</span><button class="x ghost">Remove</button>`;
+        th.querySelector('img').src=src;const ci=th.querySelector('input');ci.value=it.cap||'';ci.oninput=()=>{it.cap=ci.value;change();};
+        th.querySelector('.x').onclick=()=>{b.items.splice(k,1);renderBlocks();change();};g.append(th);});
+      d.append(g);const ad=document.createElement('div');ad.className='adds';
+      ad.innerHTML='<button>Add photos or clips</button>'+(library.length?'<button class="ghost">From my films</button>':'');
+      ad.children[0].onclick=()=>{uploadTo=b;$('#file').click();};
+      if(library.length)ad.children[1].onclick=()=>{const lb=d.querySelector('.lib');if(lb){lb.remove();return;}const l=document.createElement('div');l.className='lib';
+        library.forEach(f=>{const x=document.createElement('button');x.innerHTML='<img alt="">';x.querySelector('img').src='/films/'+f.src.slice(8);x.setAttribute('aria-label','Add '+f.name);
+          x.onclick=()=>{b.items.push({src:f.src,video:f.video,webm:f.webm,cap:''});renderBlocks();change();};l.append(x);});d.append(l);};
+      d.append(ad);
+      const note=document.createElement('p');note.className='tag';note.textContent='Clips play muted, up to 8 seconds. On wide screens these sit in the margins beside the paragraph above.';d.append(note);}
+    wrap.append(d);});}
+
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const t=b.dataset.add;L.blocks.push(t==='photos'?{type:'photos',items:[]}:t==='stamp'?{type:'stamp',text:'',emoji:''}:{type:t,text:''});renderBlocks();change();
+  const last=$('#blocks').lastElementChild;last.scrollIntoView({behavior:'smooth',block:'center'});const f=last.querySelector('textarea,input');f&&f.focus({preventScroll:true});});
+
+$('#file').onchange=async e=>{const files=[...e.target.files];e.target.value='';if(!uploadTo)return;const b=uploadTo;
+  for(const [n,f] of files.entries()){status(`Adding ${f.name} (${n+1} of ${files.length})…`);
+    try{const it=await api('/api/letters/'+L.id+'/media',{method:'POST',headers:{'X-Filename':encodeURIComponent(f.name)},body:f});b.items.push(it);renderBlocks();change();}
+    catch(err){status('Could not add '+f.name+': '+err.message);}}};
+
+// paste: your words, split into paragraphs; ** markers removed; all-caps lines become stamps (emoji kept beside them)
+$('#pasteBtn').onclick=()=>{const raw=$('#paste').value.replace(/\r/g,'').trim();if(!raw)return;
+  let parts=raw.split(/\n\s*\n/);if(parts.length===1)parts=raw.split(/\n/);
+  const out=parts.map(s=>s.replace(/\*\*(.+?)\*\*/g,'$1').trim()).filter(Boolean).map(s=>{
+    const letters=s.replace(/[^A-Za-z]/g,'');const emo=(s.match(/\p{Extended_Pictographic}[\u{FE0F}\u{200D}\p{Extended_Pictographic}]*/gu)||[]).join('');
+    if(letters.length&&letters===letters.toUpperCase()&&s.length<=60){return {type:'stamp',text:s.replace(/\p{Extended_Pictographic}|[\u{FE0F}\u{200D}]/gu,'').trim(),emoji:emo};}
+    return {type:'p',text:s};});
+  L.blocks=L.blocks.filter(b=>!(b.type==='p'&&!(b.text||'').trim())).concat(out);$('#paste').value='';renderBlocks();checkUl();change();};
+
+$('#newBtn').onclick=()=>{$('#n-to').value='';$('#newDlg').showModal();};
+$('#newForm').addEventListener('submit',async e=>{if(e.submitter&&e.submitter.value!=='ok')return;const to=$('#n-to').value.trim();if(!to)return;
+  const x=await api('/api/letters',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to,occasion:$('#n-occ').value})});await openLetter(x.id);});
+$('#openBtn').onclick=async()=>{await flush();open(link(),'_blank');};
+$('#copyBtn').onclick=async()=>{await navigator.clipboard.writeText(link());status(PUBI.enabled?'Online link copied. Your edits reach it about a minute after you stop typing.':'Link copied (it only works on this Mac until the site is online)');};
+$('#delBtn').onclick=async()=>{if(!confirm('Delete the letter to '+(L.to||'this person')+'? It moves to desk/trash, so it can be brought back.'))return;
+  await api('/api/letters/'+L.id,{method:'DELETE'});L=null;dirty=false;$('#form').hidden=true;$('#empty').hidden=false;$('#pv').src='about:blank';refreshList();};
+$('#reloadPv').onclick=reloadPv;
+addEventListener('beforeunload',e=>{if(dirty){flush();e.preventDefault();}});
+(async()=>{pollPub();OCC=await api('/api/occasions');library=await api('/api/library');await refreshList();const id=location.hash.slice(1);if(id)openLetter(id).catch(()=>{});})();
+</script>
+</body></html>

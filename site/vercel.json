@@ -1,0 +1,60 @@
+{
+ "cleanUrls": false,
+ "rewrites": [
+  {
+   "source": "/patrick",
+   "destination": "/letters/patrick-983c52/"
+  },
+  {
+   "source": "/patrick/",
+   "destination": "/letters/patrick-983c52/"
+  },
+  {
+   "source": "/patrick-dnc2",
+   "destination": "/letters/patrick-983c52/"
+  },
+  {
+   "source": "/patrick-dnc2/",
+   "destination": "/letters/patrick-983c52/"
+  },
+  {
+   "source": "/sed",
+   "destination": "/letters/new-year-181267/"
+  },
+  {
+   "source": "/sed/",
+   "destination": "/letters/new-year-181267/"
+  },
+  {
+   "source": "/sed-nf26",
+   "destination": "/letters/new-year-181267/"
+  },
+  {
+   "source": "/sed-nf26/",
+   "destination": "/letters/new-year-181267/"
+  }
+ ],
+ "headers": [
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow"
+    },
+    {
+     "key": "Referrer-Policy",
+     "value": "no-referrer"
+    },
+    {
+     "key": "X-Content-Type-Options",
+     "value": "nosniff"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=0, must-revalidate"
+    }
+   ]
+  }
+ ]
+}

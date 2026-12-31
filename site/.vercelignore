@@ -1,0 +1,7 @@
+# your editable letter files stay on your Mac; only the built pages go online
+letter.json
+*.tmp
+.DS_Store
+.env*
+.vercel
+.gitignore

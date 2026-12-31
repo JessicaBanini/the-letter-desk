@@ -230,6 +230,8 @@ def build(L):
     }
     with open(TEMPLATE, encoding='utf-8') as f: page = f.read()
     for k, v in rep.items(): page = page.replace(k, v)
+    left = re.findall(r'\{\{[A-Z]+\}\}', page)
+    if left: raise RuntimeError('the desk needs a restart (close it and double-click Open writing desk again): ' + ', '.join(sorted(set(left))))
     with open(path_of(L['id'], 'index.html'), 'w', encoding='utf-8') as f: f.write(page)
     return {'underline_found': (not phrase) or ul_done}
 

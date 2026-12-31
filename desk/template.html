@@ -39,7 +39,8 @@
   .nojs-head{display:none;padding-top:calc(var(--pad) - 6px);margin-bottom:1.15em}
   html:not(.js) .nojs-head{display:block}
   .sheet p{font:400 clamp(19px,1.85vw,23px)/1.66 Fraunces;font-variation-settings:"SOFT" 50;margin:0 0 1.15em;text-wrap:pretty}
-  .js .w{color:rgba(31,42,68,var(--a,1))}
+  .js .w{color:color-mix(in srgb,var(--ink) calc(var(--a,1)*100%),transparent)}
+  .js .note .w{color:color-mix(in srgb,#1f2a44 calc(var(--a,1)*100%),transparent)}
   .ul{position:relative}
   .ul svg{position:absolute;left:-1%;bottom:-.32em;width:102%;height:.5em;overflow:visible}
   .ul path{fill:none;stroke:var(--wax);stroke-width:2.2;stroke-linecap:round;opacity:.8}

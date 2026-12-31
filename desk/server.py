@@ -73,6 +73,92 @@ def _shift(h, dl):
     hh, l, s = colorsys.rgb_to_hls(*_rgb(h)); return _hex(colorsys.hls_to_rgb(hh, max(0, min(1, l + dl)), s))
 def _mix(a, b, t): return _hex(tuple(x * (1 - t) + y * t for x, y in zip(_rgb(a), _rgb(b))))
 
+# ---- real wax seal: a puddle of warm wax with a raised royal impression (crown, laurel, initial, lettered border) ----
+def _waxpath(rnd, cx, cy, R):
+    import math
+    a, b, c = (rnd.uniform(0, 6.28) for _ in range(3))
+    drips = [(rnd.uniform(0, 6.28), rnd.uniform(7, 15), rnd.uniform(.12, .22)) for _ in range(rnd.randint(2, 3))]
+    pts = []
+    for i in range(96):
+        t = i / 96 * 2 * math.pi
+        r = R * (1 + .035 * math.sin(3 * t + a) + .022 * math.sin(5 * t + b) + .012 * math.sin(11 * t + c))
+        for (da, amp, w) in drips:
+            d = math.atan2(math.sin(t - da), math.cos(t - da)); r += amp * math.exp(-(d / w) ** 2)
+        pts.append((cx + r * math.cos(t), cy + r * math.sin(t)))
+    n = len(pts); out = f'M{pts[0][0]:.1f} {pts[0][1]:.1f}'
+    for i in range(n):  # Catmull-Rom → cubic Béziers, so the edge is soft like poured wax
+        p0, p1, p2, p3 = pts[i - 1], pts[i], pts[(i + 1) % n], pts[(i + 2) % n]
+        out += f'C{p1[0] + (p2[0] - p0[0]) / 6:.1f} {p1[1] + (p2[1] - p0[1]) / 6:.1f} {p2[0] - (p3[0] - p1[0]) / 6:.1f} {p2[1] - (p3[1] - p1[1]) / 6:.1f} {p2[0]:.1f} {p2[1]:.1f}'
+    return out + 'Z'
+
+def _laurel(cx, cy, r, a0, a1, n):
+    import math
+    stem = []; leaves = []
+    for i in range(n + 1):
+        t = math.radians(a0 + (a1 - a0) * i / n); stem.append((cx + r * math.cos(t), cy + r * math.sin(t)))
+    for i in range(1, n + 1):
+        t = math.radians(a0 + (a1 - a0) * i / n); tang = math.degrees(t) + (90 if a1 > a0 else -90)
+        for side in (-1, 1):
+            off = 4.2 * side; x = cx + (r + off) * math.cos(t); y = cy + (r + off) * math.sin(t)
+            leaves.append(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="6.4" ry="2.5" transform="rotate({tang + 32 * side:.0f} {x:.1f} {y:.1f})"/>')
+    d = 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in stem)
+    return f'<path d="{d}" fill="none" stroke="#a6a6a6" stroke-width="2"/>' + ''.join(leaves)
+
+def wax_svg(L, uid):
+    import hashlib, random
+    rnd = random.Random(int(hashlib.sha1((L['id'] + uid).encode()).hexdigest()[:8], 16))
+    wax = L.get('wax') or '#a8362a'; wax = wax if COLOR_RE.match(wax) else '#a8362a'
+    light = _shift(wax, .12)
+    name = re.sub(r'[^A-Za-z]', '', (L.get('sign') or ''))
+    initial = name[:1].upper()
+    cx = cy = 110
+    blob = _waxpath(rnd, cx + rnd.uniform(-2, 2), cy + rnd.uniform(-2, 2), 88)
+    turn = rnd.uniform(-12, 12)
+    if name:
+        unit = ' ✦ ' + name.upper()
+        legend = (unit * max(1, round(330 / (len(unit) * 8.6))))
+        ring = (f'<path id="lp{uid}" d="M{cx} {cy - 57}a57 57 0 1 1 -.01 0" fill="none"/>'
+                f'<text font-family="Fraunces,Georgia,serif" font-size="11" font-weight="700" letter-spacing="1.6" fill="#a4a4a4">'
+                f'<textPath href="#lp{uid}" textLength="352" lengthAdjust="spacing">{esc(legend)}</textPath></text>')
+    else:
+        import math
+        ring = ''.join(f'<circle cx="{cx + 57 * math.cos(math.radians(a)):.1f}" cy="{cy + 57 * math.sin(math.radians(a)):.1f}" r="2"/>' for a in range(0, 360, 12))
+    crown = ('<rect x="86" y="84" width="48" height="7" rx="1.5"/>'
+             '<path d="M86 84 L81 62 L95 73 L103 56 L110 70 L117 56 L125 73 L139 62 L134 84 Z"/>'
+             '<circle cx="81" cy="62" r="3.4"/><circle cx="103" cy="56" r="3.4"/><circle cx="117" cy="56" r="3.4"/><circle cx="139" cy="62" r="3.4"/>'
+             '<rect x="108.4" y="43" width="3.2" height="13" rx="1"/><rect x="104" y="47.5" width="12" height="3.2" rx="1"/>')
+    mono = (f'<text x="110" y="141" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="44" font-weight="700">{esc(initial)}</text>'
+            if initial else '<path d="M110 104 l6 14 15 1 -12 9 4 15 -13 -8 -13 8 4 -15 -12 -9 15 -1z"/>')
+    crest = (f'<g fill="#a6a6a6" transform="rotate({turn:.1f} {cx} {cy}) translate(110 106) scale(.7) translate(-110 -104)">'
+             + crown + mono + _laurel(110, 118, 42, 100, 212, 6) + _laurel(110, 118, 42, 80, -32, 6) + '</g>')
+    f = f'wf{uid}'
+    return (f'<svg viewBox="0 0 220 220" class="waxsvg" aria-hidden="true" focusable="false"><defs>'
+            f'<filter id="{f}" x="-12%" y="-12%" width="124%" height="128%" color-interpolation-filters="sRGB">'
+            f'<feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="{rnd.randint(1, 999)}" result="n"/>'
+            f'<feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="g"/>'
+            f'<feColorMatrix in="g" type="luminanceToAlpha" result="h0"/>'
+            f'<feGaussianBlur in="g" stdDeviation="6" result="m"/>'
+            f'<feComposite in="h0" in2="m" operator="arithmetic" k1="1" result="hh"/>'  # rounded edge: the puddle domes down to the paper
+            f'<feGaussianBlur in="hh" stdDeviation="1.1" result="h"/>'
+            f'<feDiffuseLighting in="h" surfaceScale="7" diffuseConstant="1.08" lighting-color="{light}" result="d"><feDistantLight azimuth="235" elevation="50"/></feDiffuseLighting>'
+            f'<feSpecularLighting in="h" surfaceScale="7" specularConstant="1.05" specularExponent="22" lighting-color="#ffffff" result="s"><feDistantLight azimuth="235" elevation="38"/></feSpecularLighting>'
+            f'<feSpecularLighting in="h" surfaceScale="7" specularConstant=".8" specularExponent="70" lighting-color="#ffffff" result="s2"><feDistantLight azimuth="250" elevation="30"/></feSpecularLighting>'
+            f'<feComposite in="d" in2="s" operator="arithmetic" k2="1" k3=".75" result="ds"/>'
+            f'<feComposite in="ds" in2="s2" operator="arithmetic" k2="1" k3=".6" result="lit"/>'
+            f'<feGaussianBlur in="g" stdDeviation=".7" result="edge"/>'
+            f'<feComposite in="lit" in2="edge" operator="in" result="wax"/>'
+            f'<feGaussianBlur in="g" stdDeviation="3.2" result="sb"/><feOffset in="sb" dx="1.5" dy="4" result="so"/>'
+            f'<feFlood flood-color="#000" flood-opacity=".42"/><feComposite in2="so" operator="in" result="shadow"/>'
+            f'<feMerge><feMergeNode in="shadow"/><feMergeNode in="wax"/></feMerge></filter></defs>'
+            f'<g filter="url(#{f})">'
+            f'<path d="{blob}" fill="#7c7c7c"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="73" fill="none" stroke="#c9c9c9" stroke-width="15"/>'  # wax squeezed up around the stamp
+            f'<circle cx="{cx}" cy="{cy}" r="66" fill="#686868"/>'  # the pressed, flat field
+            f'<circle cx="{cx}" cy="{cy}" r="65" fill="none" stroke="#9a9a9a" stroke-width="2.2"/>'
+            f'<g fill="#a4a4a4">{ring}</g>'
+            f'<circle cx="{cx}" cy="{cy}" r="49" fill="none" stroke="#9a9a9a" stroke-width="1.6"/>'
+            f'{crest}</g></svg>')
+
 def theme_css(L):
     """Your three colours (background, envelope, paper) as CSS variables. Text colours follow, so words stay readable."""
     v = {}
@@ -138,7 +224,7 @@ def build(L):
     rep = {
         '{{TITLE}}': esc(f'A letter for {to}' if to else 'A letter for you'),
         '{{WAX}}': esc(L.get('wax') or '#a8362a'), '{{WAXURL}}': (L.get('wax') or '#a8362a').replace('#', '%23'),
-        '{{THEME}}': theme_css(L), '{{ROOT}}': '../../', '{{BASE}}': '/letters/' + L['id'] + '/', '{{DATE}}': esc(L.get('date')), '{{DEAR}}': esc(L.get('greeting')),
+        '{{THEME}}': theme_css(L), '{{WAXSEAL}}': wax_svg(L, 'a'), '{{WAXEND}}': wax_svg(L, 'b'), '{{ROOT}}': '../../', '{{BASE}}': '/letters/' + L['id'] + '/', '{{DATE}}': esc(L.get('date')), '{{DEAR}}': esc(L.get('greeting')),
         '{{ENVELOPE}}': esc(L.get('envelope')), '{{SIGN}}': esc(L.get('sign')), '{{BODY}}': '\n'.join(body),
     }
     with open(TEMPLATE, encoding='utf-8') as f: page = f.read()

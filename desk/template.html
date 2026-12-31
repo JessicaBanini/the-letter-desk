@@ -18,10 +18,11 @@
   body{margin:0;font-family:Fraunces,Georgia,serif;color:var(--ink);overflow-x:hidden}
   body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(92deg,rgba(255,255,255,.022) 0 2px,transparent 2px 9px),repeating-linear-gradient(88deg,rgba(0,0,0,.05) 0 1px,transparent 1px 23px)}
   :focus-visible{outline:2px solid #e0a13a;outline-offset:3px}
-  .paper{background:var(--paper);background-image:radial-gradient(140% 40% at 30% 0%,rgba(255,255,255,.5),transparent 60%),repeating-linear-gradient(0deg,rgba(80,60,30,.028) 0 1px,transparent 1px 3px)}
-  .waxball{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--wax),#fff 18%),var(--wax) 60%,color-mix(in srgb,var(--wax),#000 38%))}
+  /* paper: real grain, long fibres, soft mottling and laid lines, with edges that darken a little like real stock */
+  .paper{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .25 0 0 0 0 .16 0 0 0 .11 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .07' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .5 -.24'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .18 0 0 0 .22 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E"),repeating-linear-gradient(90deg,transparent 0 44px,rgba(110,85,45,.035) 46px 50px,transparent 52px 96px),repeating-linear-gradient(0deg,rgba(110,85,45,.03) 0 1px,transparent 1px 4px),radial-gradient(130% 50% at 30% 0%,rgba(255,255,255,.35),transparent 65%);box-shadow:inset 0 0 0 1px rgba(90,70,40,.06),inset 0 0 70px rgba(120,90,45,.12)}
+  .waxsvg{display:block;width:100%;height:100%;overflow:visible}
   /* ---- envelope ---- */
-  #env{height:300vh;position:relative}
+  #env{height:175vh;position:relative}
   #env .scene{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1600px}
   .eback,.epocket,.hletter{position:absolute;left:0;top:0;transform-origin:0 0}
   .eback{background:var(--env-back);border-radius:6px;box-shadow:0 40px 60px -20px rgba(0,0,0,.6)}
@@ -29,13 +30,13 @@
   .epocket .for{position:absolute;left:6%;right:6%;bottom:15%;text-align:center;font:700 clamp(28px,5vw,46px)/1.1 Caveat;color:var(--env-ink)}
   .flapw{position:absolute;left:0;top:0;transform-style:preserve-3d;transform-origin:50% 0}
   .flap{position:absolute;inset:0;background:var(--env);clip-path:polygon(0 0,100% 0,50% 100%);background-image:linear-gradient(180deg,rgba(0,0,0,.08),transparent 60%)}
-  .seal{position:absolute;left:50%;bottom:-32px;width:64px;height:64px;margin-left:-32px;border-radius:50%;box-shadow:0 8px 14px -4px rgba(0,0,0,.55),inset 0 -4px 8px rgba(0,0,0,.35)}
+  .seal{position:absolute;left:50%;bottom:-46px;width:92px;height:92px;margin-left:-46px}
   .hint{position:absolute;left:0;right:0;bottom:5vh;text-align:center;font:400 17px/1.4 Fraunces;color:var(--onbg-soft);transition:opacity .4s}
   .hletter{padding:var(--pad)}
   .date{font:500 13px/1 Fraunces;letter-spacing:.18em;text-transform:uppercase;color:var(--date);min-height:13px}
   .dear{margin-top:30px;font:700 clamp(32px,4vw,40px)/1.1 Caveat}
   /* ---- the letter ---- */
-  .sheet{position:relative;width:var(--W);margin:0 auto;padding:6px var(--pad) 120px;background-image:repeating-linear-gradient(0deg,rgba(80,60,30,.028) 0 1px,transparent 1px 3px)}
+  .sheet{position:relative;width:var(--W);margin:0 auto;padding:6px var(--pad) 120px}
   .nojs-head{display:none;padding-top:calc(var(--pad) - 6px);margin-bottom:1.15em}
   html:not(.js) .nojs-head{display:block}
   .sheet p{font:400 clamp(19px,1.85vw,23px)/1.66 Fraunces;font-variation-settings:"SOFT" 50;margin:0 0 1.15em;text-wrap:pretty}
@@ -70,8 +71,8 @@
   .stamp{display:inline-block;max-width:100%;margin:.8em 0 .2em;font:700 clamp(21px,6vw,38px)/1.1 Fraunces;font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:.02em;color:var(--wax);border:3px solid var(--wax);border-radius:8px;padding:10px 18px;transform:rotate(-3deg);mix-blend-mode:multiply;opacity:.9;transition:transform .35s cubic-bezier(.25,1,.5,1),opacity .35s}
   .js .stamp.out{opacity:0;transform:rotate(-3deg) scale(1.06)}
   .emo{font-size:1.15em;margin-left:.35em;vertical-align:-.05em}
-  .sign{margin-top:1.4em;font:700 clamp(34px,4.4vw,44px)/1.2 Caveat;padding-right:100px}
-  .sealb{position:absolute;right:var(--pad);bottom:44px;width:84px;height:84px;border-radius:50%;box-shadow:0 10px 18px -6px rgba(0,0,0,.6),inset 0 -4px 8px rgba(0,0,0,.35);transform:rotate(-12deg)}
+  .sign{margin-top:1.4em;font:700 clamp(34px,4.4vw,44px)/1.2 Caveat;padding-right:130px}
+  .sealb{position:absolute;right:calc(var(--pad) - 14px);bottom:30px;width:118px;height:118px}
   .again{display:block;margin:56px auto 80px;min-height:44px;padding:0 22px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--onbg),transparent 40%);background:transparent;color:var(--onbg);font:500 16px Fraunces;cursor:pointer}
   .dim{position:fixed;inset:0;background:#0b0f1c;opacity:0;pointer-events:none;z-index:20}
   html:not(.js) #env,html:not(.js) .again{display:none}
@@ -85,7 +86,7 @@
     <div class="eback"></div>
     <div class="hletter paper"><div class="date">{{DATE}}</div><div class="dear">{{DEAR}}</div></div>
     <div class="epocket"><div class="for">{{ENVELOPE}}</div></div>
-    <div class="flapw"><div class="flap"></div><div class="seal waxball"></div></div>
+    <div class="flapw"><div class="flap"></div><div class="seal">{{WAXSEAL}}</div></div>
     <div class="hint">Scroll to open</div>
   </div>
 </section>
@@ -95,7 +96,7 @@
   <div class="nojs-head"><div class="date">{{DATE}}</div><div class="dear">{{DEAR}}</div></div>
 {{BODY}}
   <div class="sign">{{SIGN}}</div>
-  <div class="sealb waxball" aria-hidden="true"></div>
+  <div class="sealb" aria-hidden="true">{{WAXEND}}</div>
 </article>
 <button class="again" id="again">Read it again</button>
 </main>
@@ -113,12 +114,12 @@ function ink(){const vh=innerHeight;for(const w of words){const t=w.getBoundingC
 const eb=$('.eback'),ep=$('.epocket'),fw=$('.flapw'),hl=$('.hletter'),env=$('#env'),hint=$('.hint'),sheet=$('#sheet');
 function hero(){const vw=innerWidth,vh=innerHeight,W=Math.min(700,.92*vw);let p=stickyP(env);if(reduced)p=p<.15?0:1;
   const envW=Math.min(W*.96,vw*.9),envH=envW/1.6,ex=(vw-envW)/2,eyBase=vh*.54-envH/2;
-  const drop=kf(p,[[.5,0],[.7,vh*1.1]],EASE.accelerate),ey=eyBase+drop;
+  const drop=kf(p,[[.6,0],[.88,vh*1.1]],EASE.accelerate),ey=eyBase+drop;
   for(const el of [eb,ep]){el.style.width=envW+'px';el.style.height=envH+'px';el.style.transform=`translate(${ex}px,${ey}px)`;}
   ep.style.zIndex=3;
-  const flapA=kf(p,[[.03,0],[.27,178]],EASE.hero);fw.style.width=envW+'px';fw.style.height=envH*.56+'px';
+  const flapA=kf(p,[[.02,0],[.3,178]],EASE.hero);fw.style.width=envW+'px';fw.style.height=envH*.56+'px';
   fw.style.transform=`translate(${ex}px,${ey}px) rotateX(${flapA}deg)`;fw.style.zIndex=flapA<90?4:0;
-  const yF=Math.min(vh*.24,170),LH=vh-yF,k0=envW*.9/W,rise=kf(p,[[.27,0],[.5,1]],EASE.settle),settle=kf(p,[[.5,0],[.72,1]],EASE.inOut);
+  const yF=Math.min(vh*.24,170),LH=vh-yF,k0=envW*.9/W,rise=kf(p,[[.3,0],[.6,1]],EASE.settle),settle=kf(p,[[.6,0],[.94,1]],EASE.inOut);
   const yIn=eyBase+envH*.1,yOut=eyBase-Math.min(LH*k0*.62,eyBase-vh*.06),yFinal=yF;
   const y=lerp(lerp(yIn,yOut,rise),yFinal,settle),k=lerp(k0,1,settle),x=(vw-W*k)/2;
   hl.style.width=W+'px';hl.style.height=LH+'px';hl.style.zIndex=2;hl.style.transform=`translate(${x}px,${y}px) scale(${k})`;

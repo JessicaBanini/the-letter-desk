@@ -11,8 +11,12 @@
  "blocks": [
   {
    "type": "p",
-   "text": "Words genuinely fail me when I try to explain the excitement, the joy, the amazement and the gratitude I feel whenever I think about everything you've done. You gave me a solid foundation to build on, but more importantly, you gave me room to believe that I could build so much more, and I don't take any of that for granted.",
+   "text": "Words genuinely fail me when I try to explain the excitement, the joy, the amazement and the gratitude I feel whenever I think about everything you've done. ",
    "dim": false
+  },
+  {
+   "type": "note",
+   "text": "You gave me a solid foundation to build on, but more importantly, you gave me room to believe that I could build so much more, and I don't take any of that for granted."
   },
   {
    "type": "p",
@@ -93,7 +97,7 @@
   }
  ],
  "created": 1798678358,
- "updated": 1798733355,
+ "updated": 1798733581,
  "short": "sed",
  "old_shorts": [
   "sed-nf26"

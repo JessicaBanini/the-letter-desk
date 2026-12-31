@@ -24,11 +24,14 @@
   },
   {
    "type": "p",
-   "text": ""
+   "text": "this is a text no test"
   }
  ],
  "created": 1798732673,
- "updated": 1798732787,
+ "updated": 1798732843,
  "short": "henry",
+ "bg": "#ff8647",
+ "env": "#74a7fe",
+ "paper": "#ffffff",
  "old_shorts": []
 }

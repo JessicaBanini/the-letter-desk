@@ -11,7 +11,7 @@
  "blocks": [
   {
    "type": "p",
-   "text": "Words genuinely fail me when I try to explain the excitement, the joy, the gratitude I feel.whenever I ",
+   "text": "Words genuinely fail me when I try to explain the excitement, the joy, the gratitude I feel.",
    "dim": false
   },
   {
@@ -97,7 +97,7 @@
   }
  ],
  "created": 1798678358,
- "updated": 1798735426,
+ "updated": 1798735609,
  "short": "sed",
  "old_shorts": [
   "sed-nf26"

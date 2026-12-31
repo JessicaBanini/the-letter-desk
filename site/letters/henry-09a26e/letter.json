@@ -10,13 +10,13 @@
  "underline": "this is a text",
  "blocks": [
   {
-   "type": "p",
-   "text": ""
-  },
-  {
    "type": "stamp",
    "text": "geng",
    "emoji": ""
+  },
+  {
+   "type": "p",
+   "text": "how far you good?"
   },
   {
    "type": "note",
@@ -24,7 +24,7 @@
   }
  ],
  "created": 1798732673,
- "updated": 1798732718,
+ "updated": 1798732752,
  "short": "henry",
  "old_shorts": []
 }

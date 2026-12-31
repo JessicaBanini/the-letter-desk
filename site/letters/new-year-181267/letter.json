@@ -5,7 +5,7 @@
  "wax": "#232323",
  "date": "31 December 2026",
  "greeting": "Hellooooo",
- "envelope": "For YOU",
+ "envelope": "For SED",
  "sign": "Signed, Emefa",
  "underline": "Words genuinely fail me",
  "blocks": [
@@ -97,7 +97,7 @@
   }
  ],
  "created": 1798678358,
- "updated": 1798734789,
+ "updated": 1798734883,
  "short": "sed",
  "old_shorts": [
   "sed-nf26"

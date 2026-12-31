@@ -2,6 +2,14 @@
  "cleanUrls": false,
  "rewrites": [
   {
+   "source": "/henry",
+   "destination": "/letters/henry-09a26e/"
+  },
+  {
+   "source": "/henry/",
+   "destination": "/letters/henry-09a26e/"
+  },
+  {
    "source": "/patrick",
    "destination": "/letters/patrick-983c52/"
   },

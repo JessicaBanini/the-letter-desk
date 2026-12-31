@@ -1,0 +1,21 @@
+{
+ "id": "henry-09a26e",
+ "to": "Henry",
+ "occasion": "congrats",
+ "wax": "#9a6a1f",
+ "date": "31 December 2026",
+ "greeting": "Dear Henry,",
+ "envelope": "For Henry",
+ "sign": "",
+ "underline": "",
+ "blocks": [
+  {
+   "type": "p",
+   "text": ""
+  }
+ ],
+ "created": 1798732673,
+ "updated": 1798732680,
+ "short": "henry",
+ "old_shorts": []
+}

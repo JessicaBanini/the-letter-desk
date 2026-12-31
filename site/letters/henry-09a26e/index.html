@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><base href="/letters/henry-09a26e/"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A letter for Henry</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="A letter for you.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%239a6a1f'/%3E%3C/svg%3E">
+<link rel="preload" href="../../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:Fraunces;src:url(../../fonts/fraunces.woff2) format('woff2');font-weight:300 700;font-display:swap}
+  @font-face{font-family:Caveat;src:url(../../fonts/caveat.woff2) format('woff2');font-weight:500 700;font-display:swap}
+  @font-face{font-family:'Special Elite';src:url(../../fonts/special-elite.woff2) format('woff2');font-display:swap}
+  :root{--bg1:#24180f;--bg2:#3d2a1f;--bg3:#6b4a35;--onbg:#e9dcc6;--onbg-soft:#d9c6ab;--env:#eadcc2;--env-back:#e6d9c0;--env-pocket:#efe3cc;--env-ink:#1f2a44;--date:#8a7a62;--paper:#f4ecdc;--ink:#1f2a44;--wax:#9a6a1f;--W:min(700px,92vw);--pad:clamp(26px,7vw,76px)}
+  *{box-sizing:border-box}
+
+  html{background:var(--bg1) radial-gradient(120% 60% at 50% 0%,var(--bg3) 0%,var(--bg2) 55%,var(--bg1) 100%) fixed}
+  body{margin:0;font-family:Fraunces,Georgia,serif;color:var(--ink);overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(92deg,rgba(255,255,255,.022) 0 2px,transparent 2px 9px),repeating-linear-gradient(88deg,rgba(0,0,0,.05) 0 1px,transparent 1px 23px)}
+  :focus-visible{outline:2px solid #e0a13a;outline-offset:3px}
+  .paper{background:var(--paper);background-image:radial-gradient(140% 40% at 30% 0%,rgba(255,255,255,.5),transparent 60%),repeating-linear-gradient(0deg,rgba(80,60,30,.028) 0 1px,transparent 1px 3px)}
+  .waxball{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--wax),#fff 18%),var(--wax) 60%,color-mix(in srgb,var(--wax),#000 38%))}
+  /* ---- envelope ---- */
+  #env{height:300vh;position:relative}
+  #env .scene{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1600px}
+  .eback,.epocket,.hletter{position:absolute;left:0;top:0;transform-origin:0 0}
+  .eback{background:var(--env-back);border-radius:6px;box-shadow:0 40px 60px -20px rgba(0,0,0,.6)}
+  .epocket{background:var(--env-pocket);border-radius:0 0 6px 6px;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);background-image:linear-gradient(160deg,rgba(255,255,255,.35),transparent 50%)}
+  .epocket .for{position:absolute;left:6%;right:6%;bottom:15%;text-align:center;font:700 clamp(28px,5vw,46px)/1.1 Caveat;color:var(--env-ink)}
+  .flapw{position:absolute;left:0;top:0;transform-style:preserve-3d;transform-origin:50% 0}
+  .flap{position:absolute;inset:0;background:var(--env);clip-path:polygon(0 0,100% 0,50% 100%);background-image:linear-gradient(180deg,rgba(0,0,0,.08),transparent 60%)}
+  .seal{position:absolute;left:50%;bottom:-32px;width:64px;height:64px;margin-left:-32px;border-radius:50%;box-shadow:0 8px 14px -4px rgba(0,0,0,.55),inset 0 -4px 8px rgba(0,0,0,.35)}
+  .hint{position:absolute;left:0;right:0;bottom:5vh;text-align:center;font:400 17px/1.4 Fraunces;color:var(--onbg-soft);transition:opacity .4s}
+  .hletter{padding:var(--pad)}
+  .date{font:500 13px/1 Fraunces;letter-spacing:.18em;text-transform:uppercase;color:var(--date);min-height:13px}
+  .dear{margin-top:30px;font:700 clamp(32px,4vw,40px)/1.1 Caveat}
+  /* ---- the letter ---- */
+  .sheet{position:relative;width:var(--W);margin:0 auto;padding:6px var(--pad) 120px;background-image:repeating-linear-gradient(0deg,rgba(80,60,30,.028) 0 1px,transparent 1px 3px)}
+  .nojs-head{display:none;padding-top:calc(var(--pad) - 6px);margin-bottom:1.15em}
+  html:not(.js) .nojs-head{display:block}
+  .sheet p{font:400 clamp(19px,1.85vw,23px)/1.66 Fraunces;font-variation-settings:"SOFT" 50;margin:0 0 1.15em;text-wrap:pretty}
+  .js .w{color:color-mix(in srgb,var(--ink) calc(var(--a,1)*100%),transparent)}
+  .js .note .w{color:color-mix(in srgb,#1f2a44 calc(var(--a,1)*100%),transparent)}
+  .ul{position:relative}
+  .ul svg{position:absolute;left:-1%;bottom:-.32em;width:102%;height:.5em;overflow:visible}
+  .ul path{fill:none;stroke:var(--wax);stroke-width:2.2;stroke-linecap:round;opacity:.8}
+  /* taped keepsakes */
+  .pols{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;margin:.4em 0 1.8em;position:relative}
+  .pols.one{grid-template-columns:minmax(0,340px);justify-content:center}
+  .pol{position:relative;margin:0;padding:10px 10px 38px;background:#fbf8f1;box-shadow:0 20px 30px -14px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.22);border:0;font:inherit;text-align:left;color:inherit;
+       transform:rotate(var(--r));transition:transform .6s cubic-bezier(.25,1,.5,1),opacity .5s cubic-bezier(.25,1,.5,1)}
+  button.pol{cursor:pointer}
+  .pol video,.pol img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#ddd;filter:saturate(.92) contrast(.98)}
+  .pol img{aspect-ratio:4/3}
+  .pol .cap{position:absolute;left:12px;right:12px;bottom:8px;font:700 20px/1.1 Caveat;color:#2b2b2b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tape{position:absolute;top:-11px;left:50%;width:78px;height:22px;margin-left:-39px;background:rgba(240,225,180,.72);transform:rotate(-4deg)}
+  .js .pol.out{opacity:0;transform:rotate(0deg) translateY(16px)}
+  .pols.margins{display:block;height:0;margin:0}
+  .pols.margins .pol{position:absolute;width:clamp(170px,calc((100vw - 700px)/2 - 72px),236px)}
+  .pols.margins .pol.l{right:calc(100% + var(--pad) + 34px)}
+  .pols.margins .pol.r{left:calc(100% + var(--pad) + 34px)}
+  /* typed note */
+  .note{position:relative;margin:1.6em auto 1.9em;width:92%;padding:22px 26px 24px;background:#f7efcf;font:400 clamp(18px,1.7vw,21px)/1.6 'Special Elite',monospace;color:#2a2620;transform:rotate(-1.2deg);
+        box-shadow:0 12px 20px -12px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.15);
+        clip-path:polygon(0 3%,5% 0,12% 2%,20% 0,29% 2%,38% 0,47% 2%,56% 0,65% 2%,74% 0,83% 2%,92% 0,100% 2%,99% 50%,100% 98%,92% 100%,83% 98%,74% 100%,65% 98%,56% 100%,47% 98%,38% 100%,29% 98%,20% 100%,11% 98%,4% 100%,0 98%,1% 50%);
+        transition:transform .6s cubic-bezier(.25,1,.5,1),opacity .5s}
+  .note .tape{top:-4px}
+  .js .note.out{opacity:0;transform:rotate(0deg) translateY(14px)}
+  /* close */
+  .stamp{display:inline-block;max-width:100%;margin:.8em 0 .2em;font:700 clamp(21px,6vw,38px)/1.1 Fraunces;font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:.02em;color:var(--wax);border:3px solid var(--wax);border-radius:8px;padding:10px 18px;transform:rotate(-3deg);mix-blend-mode:multiply;opacity:.9;transition:transform .35s cubic-bezier(.25,1,.5,1),opacity .35s}
+  .js .stamp.out{opacity:0;transform:rotate(-3deg) scale(1.06)}
+  .emo{font-size:1.15em;margin-left:.35em;vertical-align:-.05em}
+  .sign{margin-top:1.4em;font:700 clamp(34px,4.4vw,44px)/1.2 Caveat;padding-right:100px}
+  .sealb{position:absolute;right:var(--pad);bottom:44px;width:84px;height:84px;border-radius:50%;box-shadow:0 10px 18px -6px rgba(0,0,0,.6),inset 0 -4px 8px rgba(0,0,0,.35);transform:rotate(-12deg)}
+  .again{display:block;margin:56px auto 80px;min-height:44px;padding:0 22px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--onbg),transparent 40%);background:transparent;color:var(--onbg);font:500 16px Fraunces;cursor:pointer}
+  .dim{position:fixed;inset:0;background:#0b0f1c;opacity:0;pointer-events:none;z-index:20}
+  html:not(.js) #env,html:not(.js) .again{display:none}
+  .js:not(.fonts) .for,.js:not(.fonts) .hletter{visibility:hidden}
+  @media (prefers-reduced-motion:reduce){.pol,.note,.stamp{transition:none}}
+</style></head><body>
+<div class="dim" aria-hidden="true"></div>
+
+<section id="env" aria-hidden="true">
+  <div class="scene">
+    <div class="eback"></div>
+    <div class="hletter paper"><div class="date">31 December 2026</div><div class="dear">Dear Henry,</div></div>
+    <div class="epocket"><div class="for">For Henry</div></div>
+    <div class="flapw"><div class="flap"></div><div class="seal waxball"></div></div>
+    <div class="hint">Scroll to open</div>
+  </div>
+</section>
+
+<main>
+<article class="sheet paper" id="sheet">
+  <div class="nojs-head"><div class="date">31 December 2026</div><div class="dear">Dear Henry,</div></div>
+
+  <div class="sign"></div>
+  <div class="sealb waxball" aria-hidden="true"></div>
+</article>
+<button class="again" id="again">Read it again</button>
+</main>
+
+<script type="module">
+import {EASE,kf,clamp,lerp,reduced,onScroll,stickyP} from '../../motion.js';
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+// ink: each word goes from soft grey to ink as it's read (scroll-tied)
+const words=[];
+$$('.sheet .ink, .sheet .ink2').forEach(p=>{const walk=n=>[...n.childNodes].forEach(c=>{
+  if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return;}const s=document.createElement('span');s.className='w';s.textContent=t;f.append(s);words.push(s);});c.replaceWith(f);}
+  else if(c.nodeType===1&&c.tagName.toLowerCase()!=='svg')walk(c);});walk(p);});
+function ink(){const vh=innerHeight;for(const w of words){const t=w.getBoundingClientRect().top;w.style.setProperty('--a',(reduced?1:.3+.7*clamp((vh*.82-t)/(vh*.3))).toFixed(3));}}
+// the envelope opens; the letter rises out and becomes the page
+const eb=$('.eback'),ep=$('.epocket'),fw=$('.flapw'),hl=$('.hletter'),env=$('#env'),hint=$('.hint'),sheet=$('#sheet');
+function hero(){const vw=innerWidth,vh=innerHeight,W=Math.min(700,.92*vw);let p=stickyP(env);if(reduced)p=p<.15?0:1;
+  const envW=Math.min(W*.96,vw*.9),envH=envW/1.6,ex=(vw-envW)/2,eyBase=vh*.54-envH/2;
+  const drop=kf(p,[[.5,0],[.7,vh*1.1]],EASE.accelerate),ey=eyBase+drop;
+  for(const el of [eb,ep]){el.style.width=envW+'px';el.style.height=envH+'px';el.style.transform=`translate(${ex}px,${ey}px)`;}
+  ep.style.zIndex=3;
+  const flapA=kf(p,[[.03,0],[.27,178]],EASE.hero);fw.style.width=envW+'px';fw.style.height=envH*.56+'px';
+  fw.style.transform=`translate(${ex}px,${ey}px) rotateX(${flapA}deg)`;fw.style.zIndex=flapA<90?4:0;
+  const yF=Math.min(vh*.24,170),LH=vh-yF,k0=envW*.9/W,rise=kf(p,[[.27,0],[.5,1]],EASE.settle),settle=kf(p,[[.5,0],[.72,1]],EASE.inOut);
+  const yIn=eyBase+envH*.1,yOut=eyBase-Math.min(LH*k0*.62,eyBase-vh*.06),yFinal=yF;
+  const y=lerp(lerp(yIn,yOut,rise),yFinal,settle),k=lerp(k0,1,settle),x=(vw-W*k)/2;
+  hl.style.width=W+'px';hl.style.height=LH+'px';hl.style.zIndex=2;hl.style.transform=`translate(${x}px,${y}px) scale(${k})`;
+  const cut=Math.max(0,y+LH*k-(ey+envH))/k;hl.style.clipPath=settle>=1?'none':`inset(0 0 ${cut}px 0)`;
+  hint.style.opacity=p<.04?1:0;
+  // the sheet slides up under the greeting while the letter is still pinned, so the words meet it with no empty band
+  const head=hl.querySelector('.dear'),fp=sheet.querySelector('p');const hb=head.offsetTop+head.offsetHeight+(fp?parseFloat(getComputedStyle(fp).fontSize):20)*1.15;
+  sheet.style.marginTop=-(vh-yF-hb)+'px';}
+// a paragraph marked "dim": the room dims a little while it is read, then lifts at its end
+const dims=$$('.sheet p.dimp');
+function dim(){const vh=innerHeight;let o=0;for(const d of dims){const r=d.getBoundingClientRect();const on=clamp((vh*.72-r.top)/(vh*.25)),off=clamp((vh*.58-(r.bottom-60))/(vh*.18));o=Math.max(o,on*(1-off));}
+  $('.dim').style.opacity=(reduced?0:.2*o).toFixed(3);}
+// hand-drawn underline
+const uls=$$('.ul');uls.forEach(u=>{const p=u.querySelector('path');p.style.strokeDasharray='1 1';});
+function underline(){for(const u of uls){const r=u.getBoundingClientRect(),p=u.querySelector('path');const t=reduced?1:EASE.inOut(clamp((innerHeight*.7-r.top)/(innerHeight*.18)));p.style.strokeDashoffset=1-t;p.style.visibility=t>.01?'visible':'hidden';}}
+// keepsakes sit in the margins beside the paragraph above them on wide screens
+function placePols(){const wide=innerWidth>=1180;$$('.pols').forEach(g=>{const items=[...g.children];g.classList.toggle('margins',wide&&items.length>1);
+  if(!g.classList.contains('margins')){items.forEach(d=>{d.style.top='';d.classList.remove('l','r');});return;}
+  const prev=g.previousElementSibling,ph=prev?prev.offsetHeight+18:0;let yl=-ph,yr=-ph-24;
+  items.forEach((d,i)=>{const left=i%2===0;d.classList.toggle('l',left);d.classList.toggle('r',!left);d.style.top=(left?yl:yr)+'px';const h=d.offsetHeight+40;if(left)yl+=h;else yr+=h;});});}
+// one-shot, gentle entrances (raylight settle 600 ms), varied delays
+const DEL=[0,140,260,420,520,640];
+$$('.pols').forEach(g=>[...g.children].forEach((d,i)=>d.style.transitionDelay=DEL[i%DEL.length]+'ms'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;
+  if(el.classList.contains('pols'))[...el.children].forEach(d=>d.classList.remove('out'));else el.classList.remove('out');io.unobserve(el);}),{rootMargin:'0px 0px -22% 0px'});
+const ent=$$('.pols, .note, .stamp');
+if(reduced)$$('.out').forEach(d=>d.classList.remove('out'));else ent.forEach(e=>io.observe(e));
+// clips play once when mostly in view and pause when out; tap to replay. Reduced motion: poster until tapped
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&e.intersectionRatio>.6){if(!v.dataset.played&&!reduced){v.dataset.played=1;v.play().catch(()=>{});}}else v.pause();}),{threshold:[0,.6,1]});
+$$('.pol video').forEach(v=>{v.preload='metadata';vio.observe(v);v.closest('.pol').addEventListener('click',()=>{v.currentTime=0;v.play().catch(()=>{});});});
+$('#again').addEventListener('click',()=>scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
+const all=()=>{hero();ink();dim();underline();};
+onScroll(all);addEventListener('resize',()=>{placePols();all();});
+document.fonts.ready.then(()=>{document.documentElement.classList.add('fonts');placePols();all();window.__ready=true;});
+</script>
+</body></html>

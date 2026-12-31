@@ -2,7 +2,7 @@
  "id": "henry-09a26e",
  "to": "Henry",
  "occasion": "congrats",
- "wax": "#9a6a1f",
+ "wax": "#000000",
  "date": "31 December 2026",
  "greeting": "Dear Henry,",
  "envelope": "For Henry",
@@ -21,10 +21,14 @@
   {
    "type": "note",
    "text": "you said?"
+  },
+  {
+   "type": "p",
+   "text": ""
   }
  ],
  "created": 1798732673,
- "updated": 1798732752,
+ "updated": 1798732787,
  "short": "henry",
  "old_shorts": []
 }

@@ -108,7 +108,7 @@ def wax_svg(L, uid):
     import hashlib, random
     rnd = random.Random(int(hashlib.sha1((L['id'] + uid).encode()).hexdigest()[:8], 16))
     wax = L.get('wax') or '#a8362a'; wax = wax if COLOR_RE.match(wax) else '#a8362a'
-    light = _shift(wax, .12)
+    light = _shift(wax, .04); deep = _shift(wax, -.12)
     name = re.sub(r'[^A-Za-z]', '', (L.get('sign') or ''))
     initial = name[:1].upper()
     cx = cy = 110
@@ -129,21 +129,22 @@ def wax_svg(L, uid):
              '<rect x="108.4" y="43" width="3.2" height="13" rx="1"/><rect x="104" y="47.5" width="12" height="3.2" rx="1"/>')
     mono = (f'<text x="110" y="141" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="44" font-weight="700">{esc(initial)}</text>'
             if initial else '<path d="M110 104 l6 14 15 1 -12 9 4 15 -13 -8 -13 8 4 -15 -12 -9 15 -1z"/>')
-    crest = (f'<g fill="#a6a6a6" transform="rotate({turn:.1f} {cx} {cy}) translate(110 106) scale(.7) translate(-110 -104)">'
+    crest = (f'<g fill="#a6a6a6" transform="rotate({turn:.1f} {cx} {cy}) translate(110 107) scale(.78) translate(-110 -102)">'
              + crown + mono + _laurel(110, 118, 42, 100, 212, 6) + _laurel(110, 118, 42, 80, -32, 6) + '</g>')
     f = f'wf{uid}'
     return (f'<svg viewBox="0 0 220 220" class="waxsvg" aria-hidden="true" focusable="false"><defs>'
             f'<filter id="{f}" x="-12%" y="-12%" width="124%" height="128%" color-interpolation-filters="sRGB">'
             f'<feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="{rnd.randint(1, 999)}" result="n"/>'
-            f'<feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="g"/>'
+            f'<feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="g"/>'
             f'<feColorMatrix in="g" type="luminanceToAlpha" result="h0"/>'
             f'<feGaussianBlur in="g" stdDeviation="6" result="m"/>'
             f'<feComposite in="h0" in2="m" operator="arithmetic" k1="1" result="hh"/>'  # rounded edge: the puddle domes down to the paper
             f'<feGaussianBlur in="hh" stdDeviation="1.1" result="h"/>'
-            f'<feDiffuseLighting in="h" surfaceScale="7" diffuseConstant="1.08" lighting-color="{light}" result="d"><feDistantLight azimuth="235" elevation="50"/></feDiffuseLighting>'
-            f'<feSpecularLighting in="h" surfaceScale="7" specularConstant="1.05" specularExponent="22" lighting-color="#ffffff" result="s"><feDistantLight azimuth="235" elevation="38"/></feSpecularLighting>'
-            f'<feSpecularLighting in="h" surfaceScale="7" specularConstant=".8" specularExponent="70" lighting-color="#ffffff" result="s2"><feDistantLight azimuth="250" elevation="30"/></feSpecularLighting>'
-            f'<feComposite in="d" in2="s" operator="arithmetic" k2="1" k3=".75" result="ds"/>'
+            f'<feDiffuseLighting in="h" surfaceScale="7" diffuseConstant=".95" lighting-color="{light}" result="d0"><feDistantLight azimuth="235" elevation="50"/></feDiffuseLighting>'
+            f'<feSpecularLighting in="h" surfaceScale="7" specularConstant="1.1" specularExponent="26" lighting-color="#ffffff" result="s"><feDistantLight azimuth="235" elevation="38"/></feSpecularLighting>'
+            f'<feSpecularLighting in="h" surfaceScale="7" specularConstant="1" specularExponent="80" lighting-color="#ffffff" result="s2"><feDistantLight azimuth="250" elevation="30"/></feSpecularLighting>'
+            f'<feFlood flood-color="{deep}" result="amb"/><feComposite in="d0" in2="amb" operator="arithmetic" k2=".8" k3=".32" result="d"/>'
+            f'<feComposite in="d" in2="s" operator="arithmetic" k2="1" k3=".85" result="ds"/>'
             f'<feComposite in="ds" in2="s2" operator="arithmetic" k2="1" k3=".6" result="lit"/>'
             f'<feGaussianBlur in="g" stdDeviation=".7" result="edge"/>'
             f'<feComposite in="lit" in2="edge" operator="in" result="wax"/>'

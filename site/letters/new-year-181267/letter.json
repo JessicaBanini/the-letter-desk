@@ -97,11 +97,11 @@
   }
  ],
  "created": 1798678358,
- "updated": 1798734348,
+ "updated": 1798734471,
  "short": "sed",
  "old_shorts": [
   "sed-nf26"
  ],
  "bg": "#77bb41",
- "env": "#919191"
+ "env": "#aaaaaa"
 }

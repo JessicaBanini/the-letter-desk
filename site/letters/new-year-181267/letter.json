@@ -67,7 +67,11 @@
   },
   {
    "type": "p",
-   "text": "One thing I pray for is that whatever you may have had to give up, sacrifice or lose in the process of helping me and others will find its way back to you in folds. May life replenish you in ways you never imagined. May the kindness you've extended to others find its way back to your doorstep, multiplied beyond measure. You deserve to experience the goodness you so freely give."
+   "text": "One thing I pray for is that whatever you may have had to give up, sacrifice or lose in the process of helping me and others will find its way back to you in folds. May life replenish you in ways you never imagined. May the kindness you've extended to others find its way back to your doorstep, multiplied beyond measure. "
+  },
+  {
+   "type": "note",
+   "text": "You deserve to experience the goodness you so freely give."
   },
   {
    "type": "p",
@@ -97,7 +101,7 @@
   }
  ],
  "created": 1798678358,
- "updated": 1798735919,
+ "updated": 1798736025,
  "short": "sed",
  "old_shorts": [
   "sed-nf26"

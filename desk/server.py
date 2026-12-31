@@ -8,8 +8,8 @@ Open: http://127.0.0.1:8770/desk
   (readable with JavaScript off), plus media/.
 - Letters are written by you. The desk never writes or changes your words.
 - Bound to 127.0.0.1, so only this Mac can reach the desk.
-- Going online: once desk/publish.json says enabled, every save is put online
-  (Vercel, from ../site) about 15 s after you stop typing. letter.json files stay here.
+- Going online: once desk/publish.json says enabled, every save is committed and pushed to
+  GitHub (JessicaBanini/the-letter-desk) about 15 s after you stop typing; Vercel builds site/ from it.
 """
 import html, json, os, re, secrets, shutil, subprocess, sys, tempfile, threading, time
 from datetime import date
@@ -58,6 +58,36 @@ def text_html(s):
 
 UL_SVG = '<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 6 C 25 2, 55 9, 99 4"/></svg>'
 ROT = [-5, 4, 3, -3, 2, -4]
+
+COLOR_RE = re.compile(r'^#[0-9a-fA-F]{6}$')
+DEFAULT_COLORS = {'bg': '#24180f', 'env': '#eadcc2', 'paper': '#f4ecdc'}
+INK, LIGHT_INK = '#1f2a44', '#f4ecdc'
+
+def _rgb(h): return tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
+def _hex(c): return '#' + ''.join(f'{round(max(0, min(1, x)) * 255):02x}' for x in c)
+def _lum(h):
+    f = lambda x: x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4
+    r, g, b = (f(x) for x in _rgb(h)); return .2126 * r + .7152 * g + .0722 * b
+def _shift(h, dl):
+    import colorsys
+    hh, l, s = colorsys.rgb_to_hls(*_rgb(h)); return _hex(colorsys.hls_to_rgb(hh, max(0, min(1, l + dl)), s))
+def _mix(a, b, t): return _hex(tuple(x * (1 - t) + y * t for x, y in zip(_rgb(a), _rgb(b))))
+
+def theme_css(L):
+    """Your three colours (background, envelope, paper) as CSS variables. Text colours follow, so words stay readable."""
+    v = {}
+    bg, env, paper = (L.get(k) or '' for k in ('bg', 'env', 'paper'))
+    if COLOR_RE.match(bg) and bg.lower() != DEFAULT_COLORS['bg']:
+        light = _lum(bg) > .35
+        v |= {'bg1': bg, 'bg2': _shift(bg, -.05 if light else .09), 'bg3': _shift(bg, -.12 if light else .22),
+              'onbg': '#2a2018' if light else '#efe4d0', 'onbg-soft': '#4a3e32' if light else '#dccbb2'}
+    if COLOR_RE.match(env) and env.lower() != DEFAULT_COLORS['env']:
+        v |= {'env': env, 'env-back': _shift(env, -.025), 'env-pocket': _shift(env, .025),
+              'env-ink': INK if _lum(env) > .3 else LIGHT_INK}
+    if COLOR_RE.match(paper) and paper.lower() != DEFAULT_COLORS['paper']:
+        ink = INK if _lum(paper) > .3 else LIGHT_INK
+        v |= {'paper': paper, 'ink': ink, 'date': _mix(ink, paper, .45)}
+    return ('  :root{' + ''.join(f'--{k}:{x};' for k, x in v.items()) + '}') if v else ''
 
 def media_src(item, key):
     v = item.get(key) or ''
@@ -108,7 +138,7 @@ def build(L):
     rep = {
         '{{TITLE}}': esc(f'A letter for {to}' if to else 'A letter for you'),
         '{{WAX}}': esc(L.get('wax') or '#a8362a'), '{{WAXURL}}': (L.get('wax') or '#a8362a').replace('#', '%23'),
-        '{{ROOT}}': '../../', '{{BASE}}': '/letters/' + L['id'] + '/', '{{DATE}}': esc(L.get('date')), '{{DEAR}}': esc(L.get('greeting')),
+        '{{THEME}}': theme_css(L), '{{ROOT}}': '../../', '{{BASE}}': '/letters/' + L['id'] + '/', '{{DATE}}': esc(L.get('date')), '{{DEAR}}': esc(L.get('greeting')),
         '{{ENVELOPE}}': esc(L.get('envelope')), '{{SIGN}}': esc(L.get('sign')), '{{BODY}}': '\n'.join(body),
     }
     with open(TEMPLATE, encoding='utf-8') as f: page = f.read()
@@ -202,11 +232,25 @@ class Publisher:
             if self.running: self.again = True; return
             self.running = True; self.state = 'publishing'; self.error = ''
         try:
-            env = os.environ | {'PATH': '/opt/homebrew/bin:/usr/local/bin:' + os.environ.get('PATH', '')}
-            npx = shutil.which('npx', path=env['PATH']) or 'npx'
-            r = subprocess.run([npx, '-y', 'vercel@latest', 'deploy', '--prod', '--yes'], cwd=SITE, env=env, capture_output=True, text=True, timeout=600)
-            out = r.stdout + r.stderr
-            if r.returncode != 0: raise RuntimeError((out.strip().splitlines() or ['publish failed'])[-1][:200])
+            env = os.environ | {'PATH': '/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:' + os.environ.get('PATH', '')}
+            root = os.path.dirname(HERE)
+            git = lambda *a, **k: subprocess.run(['git', *a], cwd=root, env=env, capture_output=True, text=True, timeout=300, **k)
+            git('add', '-A')
+            if git('diff', '--cached', '--quiet').returncode != 0:
+                r = git('commit', '-m', 'Update letters ' + time.strftime('%Y-%m-%d %H:%M'))
+                if r.returncode != 0: raise RuntimeError((r.stdout + r.stderr).strip()[-200:] or 'could not save the change')
+            r = git('push', '-q', 'origin', 'HEAD:main')
+            if r.returncode != 0: raise RuntimeError('could not send to GitHub: ' + (r.stderr.strip().splitlines() or [''])[-1][:160])
+            sha = git('rev-parse', 'HEAD').stdout.strip()
+            # GitHub → Vercel builds it; wait for Vercel to report the result on the commit (up to 4 min)
+            gh = shutil.which('gh', path=env['PATH']) or 'gh'
+            for _ in range(48):
+                time.sleep(5)
+                q = subprocess.run([gh, 'api', f'repos/{self.cfg().get("repo", "JessicaBanini/the-letter-desk")}/commits/{sha}/status', '--jq', '.state + " " + (.statuses|length|tostring)'],
+                                   env=env, capture_output=True, text=True, timeout=60)
+                st = (q.stdout.strip() or ' 0').split()
+                if st[0] == 'success' and st[1:] != ['0']: break
+                if st[0] in ('failure', 'error'): raise RuntimeError('Vercel could not build it; see the dashboard')
             c = self.cfg()  # the online address is set in publish.json (https://fromemy.vercel.app)
             self.last = c['last'] = int(time.time())
             with open(PUBLISH + '.tmp', 'w', encoding='utf-8') as f: json.dump(c, f, indent=1)

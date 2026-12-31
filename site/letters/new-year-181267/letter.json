@@ -57,13 +57,13 @@
    "text": ""
   },
   {
-   "type": "note",
-   "text": "You have this way of making burdens feel lighter, and I'm so grateful that I got to experience that."
-  },
-  {
    "type": "p",
    "text": "I truly appreciate everything you've done for me this year. Every opportunity, every bit of support, every sacrifice, and every way you've shown up for me. I'll forever cherish the fact that our paths crossed.",
    "dim": false
+  },
+  {
+   "type": "note",
+   "text": "You have this way of making burdens feel lighter, and I'm so grateful that I got to experience that."
   },
   {
    "type": "p",
@@ -97,7 +97,7 @@
   }
  ],
  "created": 1798678358,
- "updated": 1798733882,
+ "updated": 1798734125,
  "short": "sed",
  "old_shorts": [
   "sed-nf26"

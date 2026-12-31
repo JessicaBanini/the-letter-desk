@@ -6,7 +6,7 @@
  "date": "31 December 2026",
  "greeting": "Hellooooo",
  "envelope": "For YOU",
- "sign": "Emefa",
+ "sign": "Signed, Emefa",
  "underline": "Words genuinely fail me",
  "blocks": [
   {
@@ -97,7 +97,7 @@
   }
  ],
  "created": 1798678358,
- "updated": 1798733811,
+ "updated": 1798733882,
  "short": "sed",
  "old_shorts": [
   "sed-nf26"
